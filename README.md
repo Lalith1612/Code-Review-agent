@@ -376,12 +376,5 @@ CVSS scores vulnerabilities in isolation. This scoring system evaluates the *age
 ### Why Not Use Existing SAST Tools (Semgrep, CodeQL)?
 This agent is complementary, not competitive. Semgrep catches known patterns. This agent reasons about *novel* vulnerabilities, understands *business context*, and generates *fixes* — things rule-based tools can't do.
 
----
-
-## 📄 License
-
-MIT — See [LICENSE](LICENSE)
-
----
 
 *Built for the Quest-Based Hiring Process. Every vulnerability caught here is one that won't reach production.*
