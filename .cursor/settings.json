@@ -1,0 +1,29 @@
+{
+  "cursor.general.enableShadowWorkspace": true,
+  "cursor.chat.defaultModel": "claude-opus-4-5",
+  "cursor.composer.defaultModel": "claude-opus-4-5",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "javascript.preferences.importModuleSpecifier": "relative",
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "[javascript]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "files.exclude": {
+    "node_modules": true,
+    ".env": false,
+    ".env.example": false
+  },
+  "search.exclude": {
+    "node_modules": true
+  },
+  "cursor.rules": ".cursorrules",
+  "cursor.context.files": [
+    "src/agent.js",
+    "src/tools/index.js",
+    "src/prompts/system.js",
+    ".cursorrules",
+    "README.md"
+  ]
+}

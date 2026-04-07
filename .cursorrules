@@ -1,0 +1,116 @@
+# CodeReview Agent — Cursor Rules
+# These rules configure Cursor's AI to work optimally with this codebase
+
+## Project Context
+This is an AI-powered code review agent built with the Anthropic SDK.
+It specializes in security auditing, performance analysis, and architectural quality assessment.
+
+## Code Style & Conventions
+- Use ES Modules (import/export), NOT CommonJS (require)
+- Async/await over raw Promises
+- Destructuring for object parameters with defaults
+- JSDoc comments for all public functions
+- Named exports from modules, default export only for classes
+- Error handling: always wrap external API calls in try/catch
+- Use `const` by default, `let` only when reassignment needed
+
+## Architecture Principles
+- Tools are pure async functions that return structured JSON objects
+- Agent class manages conversation history and tool orchestration
+- Evaluator is stateless — calculate scores from metrics objects
+- Never hardcode secrets — always use process.env
+- Tools should never throw — return { success: false, error: message }
+
+## File Structure
+```
+src/
+  agent.js          — Main agent class (CodeReviewAgent)
+  prompts/          — System prompts and templates
+  tools/            — Individual tool implementations
+  evaluator/        — Performance scoring logic
+cli.js              — CLI entry point
+```
+
+## When Modifying Tools
+1. Tool functions must match the signature: async function toolName({ ...params })
+2. Always return { success: boolean, ...data }
+3. Add error handling for invalid inputs
+4. Update the tool definition in src/tools/index.js
+5. Add test cases in tests/
+
+## When Adding New Tools
+1. Create the implementation in src/tools/yourTool.js
+2. Export as a named async function
+3. Add to src/tools/index.js with name, description, input_schema, and execute
+4. The input_schema must be valid JSON Schema
+5. Document edge cases in JSDoc
+
+## Security Rules (NEVER violate)
+- Never log sensitive data (API keys, passwords, tokens)
+- Never hardcode secrets — use environment variables
+- Validate all inputs before processing
+- Use parameterized queries if adding database support
+- Sanitize any code snippets before displaying
+
+## Testing
+- Test files go in tests/
+- Each tool should have its own test file
+- Use real code samples for test cases
+- Performance benchmarks go in tests/benchmark.js
+
+## Environment Variables
+Required:
+- ANTHROPIC_API_KEY — Anthropic API key
+
+Optional:
+- AGENT_MODEL — Claude model (default: claude-opus-4-5)
+- AGENT_MAX_TOKENS — Max tokens (default: 8192)
+- NODE_ENV — Environment (development/production)
+
+## Common Patterns
+
+### Adding a review context option
+```javascript
+// In cli.js, add to options parsing:
+if (args.includes('--new-option')) options.newThing = true;
+
+// In agent.js _buildReviewMessage:
+if (context.newThing) parts.push('Additional context here');
+```
+
+### Extending security scanner patterns
+```javascript
+// In src/tools/securityScanner.js, add to VULNERABILITY_PATTERNS:
+{
+  id: 'YOUR_VULN_ID',
+  severity: 'HIGH', // CRITICAL | HIGH | MEDIUM | LOW
+  category: 'Your Category',
+  pattern: /your_regex_here/g,
+  description: 'What this vulnerability is',
+  remediation: 'How to fix it',
+  cwe: 'CWE-XXX',
+  owasp: 'AXX:2021',
+}
+```
+
+## Anthropic SDK Usage
+```javascript
+// Correct pattern for tool use loop
+const response = await client.messages.create({
+  model: this.model,
+  max_tokens: this.maxTokens,
+  system: SYSTEM_PROMPT,
+  tools: tools,       // Array of tool definitions
+  messages: history,  // Full conversation history
+});
+
+// Check stop reason to determine next action
+if (response.stop_reason === 'end_turn') { /* done */ }
+if (response.stop_reason === 'tool_use') { /* process tools */ }
+```
+
+## Performance Tips
+- Reuse CodeReviewAgent instances across reviews (cheaper than recreating)
+- Call agent.reset() between unrelated reviews to clear context
+- Use --deep flag only when needed — it runs more tool calls
+- Monitor toolCallCount in metrics to ensure reasonable API usage
