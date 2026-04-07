@@ -2,11 +2,6 @@
 
 > An AI-powered code review agent specializing in **security auditing**, **performance analysis**, and **architectural quality assessment** — built on Claude claude-opus-4-5 with a custom tool-use loop.
 
-[![Cursor Ready](https://img.shields.io/badge/Cursor-Ready-blue?logo=cursor)](https://cursor.sh)
-[![Node 18+](https://img.shields.io/badge/Node-18%2B-green)](https://nodejs.org)
-[![Anthropic](https://img.shields.io/badge/Powered_by-Claude_claude-opus-4-5-orange)](https://anthropic.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-
 ---
 
 ## 🎯 Problem Specialization
